@@ -1,0 +1,1 @@
+`sweeprs` — Safe, Cross-Platform System Hygiene in Rust (`MIT OR Apache-2.0`) · Stewarded by [`sandikodev`](https://github.com/sandikodev) · [Discussions](https://github.com/sandikodev/sweeprs/discussions)
