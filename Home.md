@@ -21,6 +21,7 @@
 
 1. **Two-Phase SHA-256 Digest Handshake:** `scan` produces an `ExecutionPlan` with a `plan_digest` (`sha256:<hex>`). `apply` refuses to mutate disk unless `expected_digest` and the active `TargetProfile` match.
 2. **Quarantine-by-Default:** Deletions stage into an atomic-manifest quarantine directory supporting `restore` (with directory-tree merge), `purge`, and `prune`.
+3. **Read-Only Guest Inspection:** `wsl:<distro>`, `docker:<name>`, and `podman:<name>` targets support live read-only `analyze`/`scan` inside the guest (`TargetCapability::ReadOnlyGuestInspect`); mutations there are blocked by policy.
 3. **Symmetric Filtering:** `exclude_globs`, `min_age_hours`, `include_hidden`, and `SafetyPolicy` boundaries are enforced identically during `scan` and `apply`.
 4. **Symlink & Reparse-Point Safe:** Uses `O_NOFOLLOW` / `openat` / `unlinkat` on Unix and `FILE_ATTRIBUTE_REPARSE_POINT` checks on Windows — never following symlinks or NTFS junctions.
 5. **Vendor-Free Core (`sweeprs-core`):** `#![forbid(unsafe_code)]`, zero async runtime (`tokio` banned in `deny.toml`), and zero OS/vendor identifiers inside core domain contracts.

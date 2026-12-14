@@ -17,7 +17,7 @@ Vendor-Free Domain Core (sweeprs-core: #![forbid(unsafe_code)])
 ```
 
 - **`sweeprs-core`:** Pure domain models, `DefaultCleanerEngine<P, R>`, `SafetyPolicy`, `QuarantineManager`, `SweeprsConfig`, and `EngineEvent`. Zero OS/vendor identifiers allowed (enforced by CI `vendor-free-core-check`).
-- **`sweeprs-platform`:** OS detection, boundary enforcement, `O_NOFOLLOW`/reparse guards, virtual target discovery, config/runtime wiring, duplicate finder, and browser/startup inspection.
+- **`sweeprs-platform`:** OS detection, boundary enforcement (`boundary.rs`), disk analysis (`disk_analyze.rs`), policy discovery (`policy_discovery.rs`), `O_NOFOLLOW`/reparse guards, virtual targets (`targets/{host,scoped_path,wsl,container}.rs` with read-only guest probes), config/runtime wiring (`HostOptions`), duplicate finder, and browser/startup inspection.
 - **`sweeprs-rules`:** Declarative TOML loader, validator, and `RuleCatalog`.
 
 ---

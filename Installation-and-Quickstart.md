@@ -38,6 +38,8 @@ cargo run --manifest-path apps/sweeprs-gui/Cargo.toml
 
 ## 2. Modular Installers
 
+> Mirror/local testing: set `SWEEPRS_DOWNLOAD_BASE` to a full download prefix (e.g. `http://127.0.0.1:8000/latest/download`) and both installers fetch `SHA256SUMS.txt` and bundles from there instead of GitHub Releases — this is how installer E2E is verified without publishing a release.
+
 `sweeprs` ships declarative installer scripts under [`scripts/`](https://github.com/sandikodev/sweeprs/tree/main/scripts) (`install.sh` for Unix/macOS and `install.ps1` for Windows) plus packaging templates under [`packaging/`](https://github.com/sandikodev/sweeprs/tree/main/packaging) (`PKGBUILD`, `APKBUILD`, Homebrew, Winget, Chocolatey, Scoop, systemd timers).
 
 ---

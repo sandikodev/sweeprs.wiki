@@ -6,6 +6,8 @@
 
 ## 1. Synchronous Stdio MCP Server (`sweeprs-mcp`)
 
+`sweeprs-mcp` is transport-only: it builds its engine exclusively through the shared composition root `sweeprs_platform::runtime::HostOptions` (ADR-0006), never through frontend-local builder wrappers.
+
 Run `sweeprs` as a zero-async stdio JSON-RPC 2.0 MCP server:
 
 ```bash

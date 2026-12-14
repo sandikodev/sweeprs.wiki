@@ -29,6 +29,7 @@
 | WSL2 Guest (`windows_wsl`) | `IsolatedGuest` | Blocks `/mnt/<drive>`, `/mnt/wsl`, `/mnt/wslg` unless `allow_host_bridge = true`. |
 | Android Termux | `ScopedSandbox` | Confines operations to `$PREFIX` and `$HOME`. |
 | Containers (`docker:<name>`, `podman:<name>`) | `Container` | Builds isolated container `TargetProfile` + `advisory_guidance` (RFC-003 tracks live guest inspection). |
+| Virtual Guests (`wsl:<distro>`, `docker:<name>`, `podman:<name>`) | `IsolatedGuest` / `Container` | **Read-only guest scan/analyze** via discrete `du`/`find`/`ls` probes inside the guest (`TargetCapability::ReadOnlyGuestInspect`); guest `$HOME` is probed once at adapter construction; mutations are blocked by `SafetyPolicy` (`execution_capability=read_only_guest_inspect`) and refused host-side. Wildcard rule templates expand via guest `ls`; `exclude_globs`/`min_age_hours` are not evaluated inside the guest in this read-only mode (sizes come from guest `du`). |
 
 ---
 

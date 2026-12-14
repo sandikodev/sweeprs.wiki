@@ -1,5 +1,7 @@
 # Rule Authoring Guide
 
+> Taxonomy note (ADR-0007): `target_kind` is the single canonical classification in core. Presentation groupings (Health Check cards, Custom Clean categories) are frontend compositions over `TargetKind` — never key new grouping off `rule_id` string prefixes.
+
 All cleanup targets in `sweeprs` are declared in **pure TOML** under [`rules/`](https://github.com/sandikodev/sweeprs/tree/main/rules) and validated in CI against [`schemas/rule.schema.json`](https://github.com/sandikodev/sweeprs/blob/main/schemas/rule.schema.json).
 
 ---
